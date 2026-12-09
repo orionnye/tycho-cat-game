@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DogVariant" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sample/enemies/dog_variant.gd" id="1_variant"]
+
+
+[resource]
+script = ExtResource("1_variant")
+id = &"runner"
+display_name = "Zoomie Dog"
+tint = Color(1, 0.95, 0.4, 1)
+scale = 0.8
+speed_mult = 2.1
+accel_mult = 2.5
+health_mult = 0.34
+xp_value = 1
+streaks = true
+spawn_weight = 5.0
+unlock_time = 20.0

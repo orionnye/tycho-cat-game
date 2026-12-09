@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HazardSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sample/enemies/hazard_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = &"lava"
+display_name = "Lava"
+style = 1
+color = Color(1, 0.4, 0.1, 1)
+radius = 20.0
+lifetime = 3.0
+drop_spacing = 22.0
+status_time = 0.6
+status_damage = 1
+status_tick = 0.6

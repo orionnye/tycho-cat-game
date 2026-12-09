@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sample/ground.gd" id="1_ground"]
+[ext_resource type="Script" path="res://scripts/sample/block.gd" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/sample/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/sample/debug_hud.gd" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/sample/bad_dog.tscn" id="5_bad_dog"]
+[ext_resource type="Script" path="res://scripts/sample/bad_dog_spawner.gd" id="6_spawner"]
+[ext_resource type="Script" path="res://scripts/sample/turret.gd" id="7_turret"]
+[ext_resource type="PackedScene" path="res://scenes/sample/hairball.tscn" id="8_hairball"]
+[ext_resource type="Script" path="res://scripts/sample/collector.gd" id="9_collector"]
+[ext_resource type="Script" path="res://scripts/sample/progression.gd" id="10_progression"]
+[ext_resource type="PackedScene" path="res://scenes/sample/level_up_ui.tscn" id="11_levelup"]
+[ext_resource type="Resource" path="res://data/dogs/basic.tres" id="v_basic"]
+[ext_resource type="Resource" path="res://data/dogs/goop.tres" id="v_goop"]
+[ext_resource type="Resource" path="res://data/dogs/runner.tres" id="v_runner"]
+[ext_resource type="Resource" path="res://data/dogs/charger.tres" id="v_charger"]
+[ext_resource type="Resource" path="res://data/dogs/lava.tres" id="v_lava"]
+[ext_resource type="Resource" path="res://data/dogs/splitter.tres" id="v_splitter"]
+[ext_resource type="Resource" path="res://data/dogs/tank.tres" id="v_tank"]
+[ext_resource type="Resource" path="res://data/dogs/frosty.tres" id="v_frosty"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hud"]
+font_size = 14
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.8)
+
+[sub_resource type="LabelSettings" id="LabelSettings_death"]
+font_size = 36
+outline_size = 8
+outline_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.1, 0.1, 0.12, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.86, 0.24, 0.27, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_fill"]
+bg_color = Color(0.35, 0.85, 1, 1)
+
+[node name="TopDownSample" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("1_ground")
+
+[node name="Walls" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Top" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, -720)
+script = ExtResource("2_block")
+size = Vector2(2080, 40)
+
+[node name="Bottom" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 720)
+script = ExtResource("2_block")
+size = Vector2(2080, 40)
+
+[node name="Left" type="StaticBody2D" parent="Walls"]
+position = Vector2(-1020, 0)
+script = ExtResource("2_block")
+size = Vector2(40, 1400)
+
+[node name="Right" type="StaticBody2D" parent="Walls"]
+position = Vector2(1020, 0)
+script = ExtResource("2_block")
+size = Vector2(40, 1400)
+
+[node name="Obstacles" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Crate1" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-320, -180)
+script = ExtResource("2_block")
+size = Vector2(128, 128)
+color = Color(0.48, 0.36, 0.25, 1)
+
+[node name="Crate2" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(352, 224)
+script = ExtResource("2_block")
+size = Vector2(96, 96)
+color = Color(0.48, 0.36, 0.25, 1)
+
+[node name="LongWall" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(480, -320)
+script = ExtResource("2_block")
+size = Vector2(384, 32)
+
+[node name="Pillar1" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-640, 352)
+script = ExtResource("2_block")
+size = Vector2(64, 64)
+
+[node name="Pillar2" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-128, 416)
+script = ExtResource("2_block")
+size = Vector2(64, 64)
+
+[node name="Corridor" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-736, -256)
+script = ExtResource("2_block")
+size = Vector2(32, 480)
+
+[node name="BadDogs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BadDog1" parent="BadDogs" instance=ExtResource("5_bad_dog")]
+variant = ExtResource("v_goop")
+position = Vector2(640, 0)
+
+[node name="BadDog2" parent="BadDogs" instance=ExtResource("5_bad_dog")]
+variant = ExtResource("v_basic")
+position = Vector2(-480, 96)
+
+[node name="BadDog3" parent="BadDogs" instance=ExtResource("5_bad_dog")]
+variant = ExtResource("v_goop")
+position = Vector2(192, -544)
+
+[node name="BadDogSpawner" type="Node2D" parent="." node_paths=PackedStringArray("container")]
+script = ExtResource("6_spawner")
+dog_scene = ExtResource("5_bad_dog")
+container = NodePath("../BadDogs")
+variants = Array[Resource]([ExtResource("v_basic"), ExtResource("v_goop"), ExtResource("v_runner"), ExtResource("v_charger"), ExtResource("v_lava"), ExtResource("v_splitter"), ExtResource("v_tank"), ExtResource("v_frosty")])
+
+[node name="SpawnNW" type="Marker2D" parent="BadDogSpawner"]
+position = Vector2(-920, -620)
+
+[node name="SpawnN" type="Marker2D" parent="BadDogSpawner"]
+position = Vector2(0, -620)
+
+[node name="SpawnNE" type="Marker2D" parent="BadDogSpawner"]
+position = Vector2(920, -620)
+
+[node name="SpawnE" type="Marker2D" parent="BadDogSpawner"]
+position = Vector2(920, 0)
+
+[node name="SpawnSE" type="Marker2D" parent="BadDogSpawner"]
+position = Vector2(920, 620)
+
+[node name="SpawnS" type="Marker2D" parent="BadDogSpawner"]
+position = Vector2(0, 620)
+
+[node name="SpawnSW" type="Marker2D" parent="BadDogSpawner"]
+position = Vector2(-920, 620)
+
+[node name="SpawnW" type="Marker2D" parent="BadDogSpawner"]
+position = Vector2(-920, 0)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(1.25, 1.25)
+limit_left = -1040
+limit_top = -740
+limit_right = 1040
+limit_bottom = 740
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Turret" type="Node2D" parent="Player"]
+z_index = -1
+script = ExtResource("7_turret")
+projectile_scene = ExtResource("8_hairball")
+
+[node name="Collector" type="Node2D" parent="Player"]
+z_index = -1
+script = ExtResource("9_collector")
+
+[node name="Progression" type="Node" parent="." node_paths=PackedStringArray("player", "turret", "collector", "level_up_ui")]
+script = ExtResource("10_progression")
+player = NodePath("../Player")
+turret = NodePath("../Player/Turret")
+collector = NodePath("../Player/Collector")
+level_up_ui = NodePath("../LevelUpUI")
+
+[node name="LevelUpUI" parent="." instance=ExtResource("11_levelup")]
+
+[node name="DebugHUD" type="CanvasLayer" parent="." node_paths=PackedStringArray("player", "turret", "collector", "progression", "spawner")]
+script = ExtResource("4_hud")
+player = NodePath("../Player")
+turret = NodePath("../Player/Turret")
+collector = NodePath("../Player/Collector")
+progression = NodePath("../Progression")
+spawner = NodePath("../BadDogSpawner")
+
+[node name="HealthBar" type="ProgressBar" parent="DebugHUD"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 232.0
+offset_bottom = 30.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 5.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="XpBar" type="ProgressBar" parent="DebugHUD"]
+offset_left = 12.0
+offset_top = 34.0
+offset_right = 232.0
+offset_bottom = 44.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xp_fill")
+max_value = 5.0
+step = 1.0
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="DebugHUD"]
+offset_left = 242.0
+offset_top = 14.0
+offset_right = 500.0
+offset_bottom = 44.0
+text = "Lv 1"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="Label" type="Label" parent="DebugHUD"]
+offset_left = 12.0
+offset_top = 54.0
+offset_right = 600.0
+offset_bottom = 220.0
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="DeathLabel" type="Label" parent="DebugHUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "The bad dogs got you — press R to restart"
+label_settings = SubResource("LabelSettings_death")
+horizontal_alignment = 1
+vertical_alignment = 1

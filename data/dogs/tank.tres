@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DogVariant" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sample/enemies/dog_variant.gd" id="1_variant"]
+
+
+[resource]
+script = ExtResource("1_variant")
+id = &"tank"
+display_name = "Tank Dog"
+tint = Color(0.6, 0.66, 0.78, 1)
+scale = 1.5
+speed_mult = 0.55
+accel_mult = 0.6
+health_mult = 4.0
+damage = 2
+xp_value = 5
+knockback_resist = 0.85
+armored = true
+spawn_weight = 2.0
+unlock_time = 100.0

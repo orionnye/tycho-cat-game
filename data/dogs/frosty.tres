@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DogVariant" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/sample/enemies/dog_variant.gd" id="1_variant"]
+[ext_resource type="Resource" path="res://data/hazards/frost_aura.tres" id="2_aura"]
+
+[resource]
+script = ExtResource("1_variant")
+id = &"frosty"
+display_name = "Frosty Dog"
+tint = Color(0.65, 0.88, 1, 1)
+health_mult = 1.6
+xp_value = 3
+immunities = Array[StringName]([&"frost"])
+aura = ExtResource("2_aura")
+spawn_weight = 3.0
+unlock_time = 120.0

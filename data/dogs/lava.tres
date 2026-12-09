@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DogVariant" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/sample/enemies/dog_variant.gd" id="1_variant"]
+[ext_resource type="Resource" path="res://data/hazards/lava.tres" id="2_trail"]
+
+[resource]
+script = ExtResource("1_variant")
+id = &"lava"
+display_name = "Lava Dog"
+tint = Color(1, 0.6, 0.35, 1)
+health_mult = 1.3
+xp_value = 3
+immunities = Array[StringName]([&"fire", &"lava"])
+trail = ExtResource("2_trail")
+glow_color = Color(1, 0.45, 0.1, 1)
+spawn_weight = 4.0
+unlock_time = 60.0

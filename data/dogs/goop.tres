@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DogVariant" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/sample/enemies/dog_variant.gd" id="1_variant"]
+[ext_resource type="Resource" path="res://data/hazards/goop.tres" id="2_trail"]
+
+[resource]
+script = ExtResource("1_variant")
+id = &"goop"
+display_name = "Goop Dog"
+tint = Color(0.55, 1, 0.45, 1)
+speed_mult = 0.9
+health_mult = 1.3
+xp_value = 2
+trail = ExtResource("2_trail")
+spawn_weight = 6.0

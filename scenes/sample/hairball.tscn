@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/sample/hairball.gd" id="1_hairball"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/hairball.png" id="2_hairball"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
+radius = 9.0
+
+[node name="Hairball" type="Area2D"]
+script = ExtResource("1_hairball")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ball")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 4
+position = Vector2(0, -34)
+scale = Vector2(0.055, 0.055)
+texture = ExtResource("2_hairball")
